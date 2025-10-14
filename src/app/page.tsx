@@ -7,7 +7,6 @@ import Hero from "@/components/Hero";
 import Navigation from "@/components/Navigation";
 import Projects from "@/components/Projects";
 import TechStack from "@/components/TechStack";
-import Image from "next/image";
 
 export default function Home() {
   return (
