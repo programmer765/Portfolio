@@ -1,78 +1,139 @@
 "use client"
 
-import React from 'react'
+import React, { useState } from 'react'
 import 
 {
   LuExternalLink as ExternalLink,
   LuGithub as Github
 } from "react-icons/lu";
 import TiltedCard from './ui/TiltedCard';
+import { motion } from 'motion/react';
 
 interface Project {
   id: number;
   title: string;
   description: string;
-  longDescription: string;
   technologies: string[];
   githubUrl: string;
   liveUrl: string;
   imageUrl: string;
+  left: string;
 }
 
 const Projects = () => {
+  const [hoveredProject, setHoveredProject] = useState<number>(0);
 
   const projects : Project[] = [
     {
       id: 1,
-      title: "E-Commerce Platform",
-      description: "A full-stack e-commerce solution with modern payment integration",
-      longDescription: "Built a comprehensive e-commerce platform featuring user authentication, product catalog, shopping cart functionality, and secure payment processing using Stripe. Implemented admin dashboard for inventory management and order tracking.",
-      technologies: ["React", "Node.js", "PostgreSQL", "Stripe API", "Tailwind CSS"],
-      githubUrl: "https://github.com/yourusername/ecommerce-platform",
-      liveUrl: "https://your-ecommerce-demo.vercel.app",
-      imageUrl: "null"
+      title: "Entertainment App",
+      description: "A react and api based app for browsing latest movies and TV shows",
+      technologies: ["React", "The Movie DB API", "Tailwind CSS"],
+      githubUrl: "https://github.com/programmer765/movie-details-provider-app",
+      liveUrl: "https://wondrous-cajeta-3377ab.netlify.app/",
+      imageUrl: "/Entertainment_app.png",
+      left: "left-20"
     },
     {
       id: 2,
-      title: "Task Management App",
-      description: "Collaborative task management with real-time updates",
-      longDescription: "Developed a team collaboration tool with real-time synchronization, drag-and-drop kanban boards, file attachments, and team messaging. Features include project templates, time tracking, and detailed analytics.",
-      technologies: ["Next.js", "TypeScript", "Prisma", "WebSockets", "Framer Motion"],
-      githubUrl: "https://github.com/yourusername/task-manager",
-      liveUrl: "https://your-taskmanager-demo.vercel.app",
-      imageUrl: "null"
+      title: "LunaticyType",
+      description: "A full stack app for knowing your typing speed and accuracy and also compete with others",
+      technologies: ["React", "Turborepo", "Node.js", "TypeScript", "PostgreSQL", "WebSockets", "Supabase realtime", "Framer Motion"],
+      githubUrl: "https://github.com/programmer765/lunatictype",
+      liveUrl: "https://lunatictype.netlify.app",
+      imageUrl: "/LunaticType.png",
+      left: "left-23"
     },
     {
       id: 3,
-      title: "Weather Dashboard",
-      description: "Beautiful weather app with location-based forecasts",
-      longDescription: "Created an intuitive weather application featuring current conditions, 7-day forecasts, interactive maps, and weather alerts. Includes geolocation support, multiple city tracking, and customizable dashboard widgets.",
-      technologies: ["React", "OpenWeather API", "Chart.js", "PWA", "CSS Modules"],
-      githubUrl: "https://github.com/yourusername/weather-dashboard",
-      liveUrl: "https://your-weather-demo.vercel.app",
-      imageUrl: "null"
+      title: "Muviduvi",
+      description: "A simple web app to demonstrate companies products.",
+      technologies: ["React", "CSS Modules"],
+      githubUrl: "https://github.com/programmer765/muviduvi",
+      liveUrl: "http://muviduvi.web.app/",
+      imageUrl: "/Muviduvi.png",
+      left: "left-26"
     }
   ]
 
   return (
-    <section id="projects" className="section-padding bg-surface">
-      <div className="container-narrow">
-        <h2 className="text-3xl md:text-4xl font-bold text-text-primary text-center mb-12">
-          Featured Projects
+    <section id="projects" className="scroll-mt-20 py-8 flex justify-center bg-gray-100">
+      <div className="container px-4">
+        <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
+          Projects
         </h2>
-        
-        <div className="grid gap-8 md:gap-12">
+
+        <div className="flex justify-center gap-4 flex-wrap">
           {projects.map((project, index) => (
-            <TiltedCard 
-              key={project.id}
-              imageSrc={project.imageUrl}
-              overlayContent={
-                <div>
-                  <h3 className="text-lg font-semibold">{project.title}</h3>
-                  <p className="text-sm text-text-secondary">{project.description}</p>
-                </div>
-              }
-            />
+            <div 
+              className='text-center transition-colors duration-200 border border-gray-300 px-4 py-6 rounded-lg bg-gray-200 max-w-[30rem] hover:shadow-lg' 
+              onMouseEnter={() => setHoveredProject(project.id)}
+              onMouseLeave={() => setHoveredProject(0)}
+              key={project.id}>
+              <div className='py-1 pb-2'>
+                <TiltedCard 
+                  key={project.id}
+                  imageSrc={project.imageUrl}
+                  captionText={project.title}
+                  displayOverlayContent={true}
+                  overlayContent={
+                    <motion.div 
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      transition={{ delay: index * 0.2, duration: 0.6 }}
+                      viewport={{ once: true }}
+                      className={`relative ${project.left} top-8 px-2 font-medium bg-gray-100 rounded  text-gray-800 shadow-lg`}>
+                      {project.title}
+                    </motion.div>
+                  }
+                />
+              </div>
+
+              <motion.p 
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.2, duration: 0.6 }}
+                viewport={{ once: true }}
+                className={`mt-4 text-sm md:text-base py-2 pb-3 ${hoveredProject === project.id ? 'text-black' : 'text-gray-700'} hover:cursor-default transition-colors duration-200`}
+              >
+                {project.description}
+              </motion.p>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.2, duration: 0.6 }}
+                viewport={{ once: true }}
+                className='py-2'
+              >
+                {
+                  project.technologies.map((tech) => (
+                    <span 
+                      key={tech}
+                      className="inline-block bg-gray-300 text-gray-800 text-xs font-medium mr-2 px-2.5 py-1 rounded"
+                    >
+                      {tech}
+                    </span>
+                  ))
+                }
+              </motion.div>
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.2, duration: 0.6 }}
+                viewport={{ once: true }}
+                className='pt-6 flex justify-center gap-6'
+              >
+                <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="text-gray-600 border border-gray-800 rounded-lg px-2 py-0.5 hover:bg-gray-800 hover:text-white transition-colors duration-200">
+                  <Github className='inline relative top-[-2px] w-5 h-4' />
+                  GitHub
+                </a>
+                <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="text-gray-600 border border-gray-800 rounded-lg px-1.5 py-0.5 hover:bg-gray-800 hover:text-white transition-colors duration-200">
+                  <ExternalLink className='inline relative top-[-2px] w-5 h-4' />
+                  Live Demo
+                </a>
+              </motion.div>
+            </div>
           ))}
         </div>
       </div>
