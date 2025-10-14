@@ -1,14 +1,44 @@
 "use client"
 import React from 'react'
-import { FaRegMoon } from 'react-icons/fa';
+import 
+{ 
+  LuMoon as Moon, 
+  LuDownload as Download 
+} from 'react-icons/lu';
 import { useTheme } from 'next-themes';
+import { motion } from 'motion/react';
 
+const fileUrl = "https://drive.google.com/file/d/1AOaebOCzC2lVwsxo6eXLx2RuTC5lNUJP/view?usp=sharing";
 
 const Navigation = () => {
 
   const { theme, setTheme } = useTheme();
 
-  // Assuming Button is a pre-defined component in your project
+  const getDirectDriveLink = (shareLink: string) => {
+    try {
+      const fileId = shareLink.match(/\/d\/(.*?)\//);
+      if (fileId && fileId[1]) {
+        return `https://drive.google.com/uc?export=download&id=${fileId[1]}`;
+      }
+      throw new Error("Invalid Google Drive link");
+    }
+    catch (error) {
+      console.error("Error extracting file ID:", error);
+      return null;
+    }
+  }
+
+  const handleDownload = () => {
+    const downloadUrl = getDirectDriveLink(fileUrl);
+    if (downloadUrl) {
+      const link = document.createElement('a');
+      link.href = downloadUrl;
+      link.download = 'Aviprit_Shah_Resume.pdf'; // You can specify a default file name
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+  }
 
 
   const scrollToSection = (id: string) => {
@@ -19,37 +49,48 @@ const Navigation = () => {
   }
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-sm border-b border-border">
-      <div className="container-narrow">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-sm border-b border-[#00000012] shadow-[1px_1px_30px_-20px]">
+      <div className="px-6">
         <div className="flex items-center justify-between py-4">
-          <div className="text-xl font-semibold text-text-primary">
-            Portfolio
-          </div>
+          <motion.button
+            className="flex items-center gap-2 px-4 py-2 border border-[#ffd100] rounded-xl bg-[#ffd903] hover:cursor-pointer shadow-[1px_2px_19px_-2px_rgba(0,0,0,0.25)]"
+            whileHover={{
+              scale: 1.1,
+              transition: { duration: 0.1}
+            }}
+            transition={{ duration: 0.5}}
+            onClick={handleDownload}
+            >
+            <div className="text-sm font-semibold font-mono">
+              RESUME
+            </div>
+            <Download  />
+          </motion.button>
           
           <div className="hidden md:flex items-center space-x-8">
             <button 
               onClick={() => scrollToSection('about')}
-              className="text-text-secondary hover:text-text-primary transition-colors duration-fast"
+              className="text-gray-600 hover:text-black transition-colors duration-fast hover:cursor-pointer"
             >
               About
             </button>
             <button 
               onClick={() => scrollToSection('projects')}
-              className="text-text-secondary hover:text-text-primary transition-colors duration-fast"
+              className="text-gray-600 hover:text-black transition-colors duration-fast hover:cursor-pointer"
             >
               Projects
             </button>
             <button 
               onClick={() => scrollToSection('experience')}
-              className="text-text-secondary hover:text-text-primary transition-colors duration-fast"
+              className="text-gray-600 hover:text-black transition-colors duration-fast hover:cursor-pointer"
             >
               Experience
             </button>
             <button 
               onClick={() => scrollToSection('contact')}
-              className="text-text-secondary hover:text-text-primary transition-colors duration-fast"
+              className="text-gray-600 hover:text-black transition-colors duration-fast hover:cursor-pointer"
             >
-              Contact
+              Socials
             </button>
           </div>
 
@@ -69,7 +110,7 @@ const Navigation = () => {
               // variant="outline" 
               // size="sm"
               onClick={() => scrollToSection('contact')}
-              className="border-accent text-accent hover:bg-accent hover:text-accent-foreground"
+              className="border bg-[#fff] px-4 py-2 text-black font-medium rounded-2xl hover:bg-[#393939] hover:text-white hover:cursor-pointer transition-colors duration-fast"
             >
               Get in touch
             </button>
