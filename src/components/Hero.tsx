@@ -1,5 +1,4 @@
 "use client"
-import Image from 'next/image';
 import React from 'react'
 import TextType from './ui/TextType';
 import { LuArrowDown as ArrowDown } from 'react-icons/lu';
@@ -17,7 +16,7 @@ const Hero = () => {
   return (
     <section className="relative min-h-screen flex items-center justify-center bg-gray-100 mb-4">
       <div className='rounded-[50%]'>
-        <img src="/github_pic.jpeg" alt="profile pic" className='rounded-[50%]' />
+        <img src="/github_pic.png" alt="profile pic" className='rounded-[50%]' />
       </div>
 
       <div className="relative z-10 text-center">
