@@ -1,7 +1,7 @@
 "use client"
 import React, { useState } from 'react'
 import { motion } from 'motion/react';
-import { set, z } from 'zod';
+import { z } from 'zod';
 import 
 {
   LuMapPin as MapPin,
@@ -87,10 +87,10 @@ const Contact = () => {
             <div>
               <div>
                 <h3 className="text-xl font-semibold mb-4">
-                  Let's work together
+                  Let&apos;s work together
                 </h3>
                 <p className="py-2 pb-4 leading-relaxed">
-                  I'm always open to discussing new opportunities, interesting projects, 
+                  I&apos;m always open to discussing new opportunities, interesting projects, 
                   or just having a chat about technology and development. Feel free to reach out!
                 </p>
               </div>

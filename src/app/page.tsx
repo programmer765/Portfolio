@@ -1,4 +1,3 @@
-"use client"
 import About from "@/components/About";
 import CodingSkills from "@/components/CodingSkills";
 import Contact from "@/components/Contact";
