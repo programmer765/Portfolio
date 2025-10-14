@@ -87,7 +87,7 @@ const CodingSkills = () => {
           Coding Achievements
         </h2>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 px-36">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 px-36 lg:px-70">
           {codingPlatforms.map((platform) => {
             const IconComponent = platform.icon;
             return (

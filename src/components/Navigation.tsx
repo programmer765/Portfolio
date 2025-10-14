@@ -33,7 +33,7 @@ const Navigation = () => {
     if (downloadUrl) {
       const link = document.createElement('a');
       link.href = downloadUrl;
-      link.download = 'Aviprit_Shah_Resume.pdf'; // You can specify a default file name
+      link.download = 'Aviprit_Shah_Resume.pdf'; // a default resume name
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -47,6 +47,8 @@ const Navigation = () => {
       element.scrollIntoView({ behavior: 'smooth' });
     }
   }
+
+  const classNamesForLinks = "text-gray-600 hover:text-black transition-colors duration-fast hover:cursor-pointer";
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-sm border-b border-[#00000012] shadow-[1px_1px_30px_-20px]">
@@ -70,27 +72,33 @@ const Navigation = () => {
           <div className="hidden md:flex items-center space-x-8">
             <button 
               onClick={() => scrollToSection('about')}
-              className="text-gray-600 hover:text-black transition-colors duration-fast hover:cursor-pointer"
+              className={classNamesForLinks}
             >
               About
             </button>
+            <button
+              onClick={() => scrollToSection('techStack')}
+              className={classNamesForLinks}
+            >
+              Tech Stack
+            </button>
+            <button
+              onClick={() => scrollToSection('codingProfiles')}
+              className={classNamesForLinks}
+            >
+              Coding Profiles
+            </button>
             <button 
               onClick={() => scrollToSection('projects')}
-              className="text-gray-600 hover:text-black transition-colors duration-fast hover:cursor-pointer"
+              className={classNamesForLinks}
             >
               Projects
             </button>
             <button 
               onClick={() => scrollToSection('experience')}
-              className="text-gray-600 hover:text-black transition-colors duration-fast hover:cursor-pointer"
+              className={classNamesForLinks}
             >
               Experience
-            </button>
-            <button 
-              onClick={() => scrollToSection('contact')}
-              className="text-gray-600 hover:text-black transition-colors duration-fast hover:cursor-pointer"
-            >
-              Socials
             </button>
           </div>
 

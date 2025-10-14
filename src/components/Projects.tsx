@@ -93,7 +93,6 @@ const Projects = () => {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.2, duration: 0.6 }}
-                viewport={{ once: true }}
                 className={`mt-4 text-sm md:text-base py-2 pb-3 ${hoveredProject === project.id ? 'text-black' : 'text-gray-700'} hover:cursor-default transition-colors duration-200`}
               >
                 {project.description}
@@ -103,7 +102,6 @@ const Projects = () => {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.2, duration: 0.6 }}
-                viewport={{ once: true }}
                 className='py-2'
               >
                 {
