@@ -50,9 +50,9 @@ const CodingSkills = () => {
       streak: 1200,
       problemsSolved: 800,
       maxRating: 1500,
-      color: "#00A1E4",
+      color: "#32CD32",
       showMetrics: ['streak', 'problems', 'rating'],
-      profileUrl: "https://codeforces.com/profile/Aviprit"
+      profileUrl: "https://www.geeksforgeeks.org/user/avipritshah/"
     },
     {
       name: "Codeforces",
@@ -71,8 +71,8 @@ const CodingSkills = () => {
       rank: "3 star",
       streak: 0,
       problemsSolved: 600,
-      maxRating: 1669,
-      color: "#00A1E4",
+      maxRating: 1967,
+      color: "#000000",
       showMetrics: ['problems', 'rating'],
       profileUrl: "https://www.codechef.com/users/programmer275"
     },
@@ -81,28 +81,28 @@ const CodingSkills = () => {
 
 
   return (
-    <section className="section-padding bg-surface">
-      <div className="container-narrow">
-        <h2 className="text-3xl md:text-4xl font-bold text-text-primary text-center mb-12">
+    <section id='codingProfiles' className="scroll-mt-20 py-8 pb-12">
+      <div className="">
+        <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
           Coding Achievements
         </h2>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 px-36">
           {codingPlatforms.map((platform) => {
             const IconComponent = platform.icon;
             return (
               <div
                 key={platform.name}
-                className="group p-6 bg-surface-elevated rounded-lg border border-border card-hover"
+                className="p-6 bg-gray-100 rounded-lg border border-gray-200 hover:shadow-lg hover:cursor-default transition-shadow duration-200"
               >
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-3">
-                    <IconComponent className={`w-6 h-6 ${platform.color}`} />
-                    <h3 className="text-lg font-semibold text-text-primary">
+                    <IconComponent className={`w-6 h-6 text-[${platform.color}]`} />
+                    <h3 className="text-lg font-semibold text-gray-600">
                       {platform.name}
                     </h3>
                   </div>
-                  <span className="text-sm font-medium text-accent bg-accent/10 px-2 py-1 rounded">
+                  <span className="text-sm font-medium px-2 py-1 rounded">
                     {platform.rank}
                   </span>
                 </div>
@@ -111,10 +111,10 @@ const CodingSkills = () => {
                   {platform.showMetrics.includes('streak') && platform.streak && (
                     <div className="flex justify-between items-center">
                       <div className="flex items-center gap-2">
-                        <Calendar className="w-4 h-4 text-text-secondary" />
-                        <span className="text-sm text-text-secondary">Daily Streak</span>
+                        <Calendar className="w-4 h-4 text-gray-600" />
+                        <span className="text-sm text-gray-600">Daily Streak</span>
                       </div>
-                      <span className="text-sm font-semibold text-text-primary">
+                      <span className="text-sm font-semibold text-gray-600">
                         {platform.streak} days
                       </span>
                     </div>
@@ -123,10 +123,10 @@ const CodingSkills = () => {
                   {platform.showMetrics.includes('problems') && platform.problemsSolved && (
                     <div className="flex justify-between items-center">
                       <div className="flex items-center gap-2">
-                        <Trophy className="w-4 h-4 text-text-secondary" />
-                        <span className="text-sm text-text-secondary">Problems Solved</span>
+                        <Trophy className="w-4 h-4 text-gray-600" />
+                        <span className="text-sm text-gray-600">Problems Solved</span>
                       </div>
-                      <span className="text-sm font-semibold text-text-primary">
+                      <span className="text-sm font-semibold text-gray-600">
                         {platform.problemsSolved}
                       </span>
                     </div>
@@ -135,10 +135,10 @@ const CodingSkills = () => {
                   {platform.showMetrics.includes('rating') && platform.maxRating && (
                     <div className="flex justify-between items-center">
                       <div className="flex items-center gap-2">
-                        <TrendingUp className="w-4 h-4 text-text-secondary" />
-                        <span className="text-sm text-text-secondary">Max Rating</span>
+                        <TrendingUp className="w-4 h-4 text-gray-600" />
+                        <span className="text-sm text-gray-600">Max Rating</span>
                       </div>
-                      <span className="text-sm font-semibold text-text-primary">
+                      <span className="text-sm font-semibold text-gray-600">
                         {platform.maxRating}
                       </span>
                     </div>
@@ -148,9 +148,8 @@ const CodingSkills = () => {
                 <div className="mt-4 pt-4 border-t border-border">
                   <a 
                     href={platform.profileUrl}
-                    target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-sm text-accent hover:text-accent-hover transition-colors duration-200"
+                    className="inline-flex items-center gap-2 text-sm text-gray-600 hover:text-gray-800 hover:underline transition-colors duration-200"
                   >
                     <span>View Profile</span>
                     <ExternalLink className="w-3 h-3" />
