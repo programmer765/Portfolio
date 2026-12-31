@@ -1,7 +1,7 @@
 "use client"
 import React, { useState } from 'react'
 import { motion } from 'motion/react';
-import { z } from 'zod';
+import { contactSchema } from '../lib/contact';
 import 
 {
   LuMapPin as MapPin,
@@ -16,58 +16,36 @@ import
 } from "react-icons/fa6";
 
 const Contact = () => {
-  const emailSchema = z.email();
-  const nameSchema = z.string().min(2).max(100);
-  const subjectSchema = z.string().min(2).max(100);
-  const messageSchema = z.string().min(2).max(1000);
-  const statusOptions = ['Send Message', 'Sending...', 'Message Sent!', 'Error! Try Again.'] as const;
+  const [status, setStatus] = useState('Send Message');
+  const sending = status === 'Sending...';
 
-  const [email, setEmail] = useState<z.infer<typeof emailSchema>>('');
-  const [name, setName] = useState<z.infer<typeof nameSchema>>('');
-  const [subject, setSubject] = useState<z.infer<typeof subjectSchema>>('');
-  const [message, setMessage] = useState<z.infer<typeof messageSchema>>('');
-  const [status, setStatus] = useState<typeof statusOptions[number]>('Send Message');
-
-  const isEmailValid = emailSchema.safeParse(email).success;
-  const isNameValid = nameSchema.safeParse(name).success;
-  const isSubjectValid = subjectSchema.safeParse(subject).success;
-  const isMessageValid = messageSchema.safeParse(message).success;
-  const isValidState = isEmailValid && isNameValid && isSubjectValid && isMessageValid && status === 'Send Message';
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setStatus('Sending...');
-    
-    setEmail('');
-    setName('');
-    setSubject('');
-    setMessage('');
-
-    const res = await fetch('/api/contact', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, email, subject, message }),
-    });
-    const data = await res.json();
-
-    if (data.success) {
-      setStatus('Message Sent!');
-    } else {
-      setStatus('Error! Try Again.');
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (sending) return;
+    const form = event.currentTarget;
+    const result = contactSchema.safeParse(Object.fromEntries(new FormData(form)));
+    if (!result.success) {
+      const issue = result.error.issues[0];
+      setStatus(`${String(issue.path[0])}: ${issue.message}`);
+      return;
     }
-
-    setTimeout(() => setStatus('Send Message'), 3000);
-    
-  }
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-
-    const { id, value } = e.target;
-
-    if(id === 'email') setEmail(value);
-    if(id === 'name') setName(value);
-    if(id === 'subject') setSubject(value);
-    if(id === 'message') setMessage(value);
+    setStatus('Sending...');
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(result.data),
+        signal: AbortSignal.timeout(15000),
+      });
+      if (!response.ok || !(await response.json()).success) {
+        setStatus(response.status === 429 ? 'Please try again in a minute.' : 'Could not send. Please retry.');
+        return;
+      }
+      form.reset();
+      setStatus('Message sent!');
+    } catch {
+      setStatus('Could not confirm delivery. Please check your connection.');
+    }
   }
 
   return (
@@ -114,6 +92,7 @@ const Contact = () => {
               
               <div className="flex py-3 pt-4 gap-4">
                 <a 
+                  aria-label="GitHub"
                   href="https://github.com/programmer765" 
                   target="_blank" 
                   rel="noopener noreferrer"
@@ -122,6 +101,7 @@ const Contact = () => {
                   <Github className="w-5 h-5" />
                 </a>
                 <a 
+                  aria-label="LinkedIn"
                   href="https://www.linkedin.com/in/aviprit-shah-5bb23a190/" 
                   target="_blank" 
                   rel="noopener noreferrer"
@@ -130,12 +110,14 @@ const Contact = () => {
                   <Linkedin className="w-5 h-5 " />
                 </a>
                 <a 
+                  aria-label="Email Aviprit"
                   href="mailto:avipritshah15@gmail.com"
                   className="p-3 rounded-lg border transition-all duration-fast hover:bg-red-600 hover:text-white"
                 >
                   <Mail className="w-5 h-5" />
                 </a>
                 <a 
+                  aria-label="X"
                   href="https://x.com/AvipritS"
                   target='_blank'
                   className="p-3 rounded-lg border transition-all duration-fast group hover:bg-black hover:text-white"
@@ -153,7 +135,8 @@ const Contact = () => {
             transition={{ delay: 0.2, duration: 0.6 }}
             className='border border-gray-300 rounded-lg p-6 bg-white mt-12 min-w-xl mx-auto'
           >
-            <form className="space-y-4">
+            <form onSubmit={handleSubmit} onChange={() => setStatus('Send Message')}>
+              <fieldset disabled={sending} className="space-y-4 min-w-0">
               <div className='flex '>
                 <div className='flex-1 pr-0.5'>
                   <label htmlFor="name" className="block text-sm font-medium">
@@ -161,10 +144,8 @@ const Contact = () => {
                   </label>
                   <input
                     type="text"
-                    id="name"
+                    id="name" name="name" maxLength={100}
                     required
-                    onChange={handleChange}
-                    value={name}
                     className="mt-1 block w-full border border-gray-300 rounded-md p-2 focus:outline-none focus:ring-1"
                     placeholder="Your Name"
                     />
@@ -175,10 +156,8 @@ const Contact = () => {
                   </label>
                   <input
                     type="email"
-                    id="email"
+                    id="email" name="email" maxLength={254}
                     required
-                    onChange={handleChange}
-                    value={email}
                     className="mt-1 block w-full border border-gray-300 rounded-md p-2 focus:outline-none focus:ring-1"
                     placeholder="Your Email"
                     />
@@ -190,10 +169,8 @@ const Contact = () => {
                 </label>
                 <input
                   type="text"
-                  id="subject"
+                  id="subject" name="subject" maxLength={100}
                   required
-                  onChange={handleChange}
-                  value={subject}
                   className="mt-1 block w-full border border-gray-300 rounded-md p-2 focus:outline-none focus:ring-1"
                   placeholder="Your Subject"
                 />
@@ -203,10 +180,8 @@ const Contact = () => {
                   Message
                 </label>
                 <textarea
-                  id="message"
+                  id="message" name="message" maxLength={1000}
                   rows={4}
-                  onChange={handleChange}
-                  value={message}
                   className="mt-1 block w-full border border-gray-300 rounded-md p-2 focus:outline-none focus:ring-1"
                   placeholder="Your Message"
                   required
@@ -214,11 +189,13 @@ const Contact = () => {
               </div>
               <button
                 type="submit"
-                onClick={(e) => handleSubmit(e)}
-                className={`inline-flex items-center justify-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-black focus:outline-none ${isValidState ? 'hover:bg-gray-800 hover:cursor-pointer hover:text-white' : 'bg-gray-200 cursor-not-allowed'} transition-colors duration-200`}
+                disabled={sending}
+                className="px-4 py-2 border rounded-md hover:bg-gray-800 hover:text-white disabled:cursor-wait disabled:opacity-60"
               >
-                {status}
+                {sending ? 'Sending...' : 'Send Message'}
               </button>
+              </fieldset>
+              <p role="status" className="mt-2 text-sm">{status !== 'Send Message' && status}</p>
             </form>
           </motion.div>
         </div>
