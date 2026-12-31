@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Aviprit Shah’s portfolio
 
-## Getting Started
+A single-page portfolio built with Next.js App Router, React, TypeScript, Tailwind CSS and Motion. The contact form sends plain-text email through Resend.
 
-First, run the development server:
+## Local development
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
+Use Node.js 22 or 24 and pnpm 10. Install dependencies on the same operating system where you run Next.js. Windows and Linux require different native packages.
+
+```sh
+pnpm install --frozen-lockfile
+cp env.example .env.local
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [localhost:3000](http://localhost:3000). The page works without email credentials.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Configuration
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Set production values in the hosting environment. Keep secrets out of Git.
 
-## Learn More
+| Variable | Purpose |
+| --- | --- |
+| RESEND_API_KEY | Server-side Resend key for sending mail |
+| TO_EMAIL | Inbox for portfolio messages |
+| FROM_EMAIL | Sender on a verified domain. Defaults to the Resend testing sender for development. |
+| SITE_URL | Absolute public origin including HTTPS, used at build time for sharing, canonical links and the sitemap. Falls back to the Vercel production domain when available. |
 
-To learn more about Next.js, take a look at the following resources:
+The contact route limits outgoing attempts to ten per minute per running process. For a shared quota across replicas or protection against repeated submissions, configure rate limiting at the hosting layer. A successful response indicates provider acceptance. Confirm inbox delivery after configuring the sender.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Verification
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```sh
+pnpm lint
+pnpm exec tsc --noEmit
+pnpm test
+pnpm build
+pnpm start
+```
 
-## Deploy on Vercel
+The contact tests mock the email provider and send no mail. A production build needs access to Google Fonts for Geist.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Editing content
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Update projects, experience, technologies and coding profiles in `src/data`. Ratings and streaks are manually maintained snapshots. The résumé link lives in `src/components/Navigation.tsx`. Store project screenshots in `public`.
