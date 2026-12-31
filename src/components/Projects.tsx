@@ -8,50 +8,10 @@ import
 } from "react-icons/lu";
 import TiltedCard from './ui/TiltedCard';
 import { motion } from 'motion/react';
-
-interface Project {
-  id: number;
-  title: string;
-  description: string;
-  technologies: string[];
-  githubUrl: string;
-  liveUrl: string;
-  imageUrl: string;
-}
+import { projects } from "@/data/projects";
 
 const Projects = () => {
   const [hoveredProject, setHoveredProject] = useState<number>(0);
-
-  const projects : Project[] = [
-    {
-      id: 1,
-      title: "Entertainment App",
-      description: "Browse recent films and TV shows using data from The Movie Database.",
-      technologies: ["React", "The Movie DB API", "Tailwind CSS"],
-      githubUrl: "https://github.com/programmer765/movie-details-provider-app",
-      liveUrl: "https://wondrous-cajeta-3377ab.netlify.app/",
-      imageUrl: "/Entertainment_app.png",
-    },
-    {
-      id: 2,
-      title: "LunaticType",
-      description: "Measure typing speed and accuracy and compete with other players in real time.",
-      technologies: ["React", "Turborepo", "Node.js", "TypeScript", "PostgreSQL", "WebSockets", "Supabase realtime", "Framer Motion"],
-      githubUrl: "https://github.com/programmer765/lunatictype",
-      liveUrl: "https://lunatictype.netlify.app",
-      imageUrl: "/LunaticType.png",
-    },
-    {
-      id: 3,
-      title: "Muviduvi",
-      description: "A product showcase built with React and CSS Modules.",
-      technologies: ["React", "CSS Modules"],
-      githubUrl: "https://github.com/programmer765/muviduvi",
-      liveUrl: "https://muviduvi.web.app/",
-      imageUrl: "/Muviduvi.png",
-    }
-  ]
-
   return (
     <section id="projects" className="scroll-mt-20 py-8 flex justify-center bg-gray-100">
       <div className="container px-4">
