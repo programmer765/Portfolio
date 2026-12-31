@@ -9,15 +9,24 @@ import TechStack from "@/components/TechStack";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-white">
+    <>
       <Navigation />
-      <Hero />
-      <About />
-      <TechStack />
-      <CodingSkills />
-      <Projects />
-      <Experience />
-      <Contact />
-    </div>
+      <main>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Person",
+          name: "Aviprit Shah",
+          jobTitle: "Software Developer",
+          sameAs: ["https://github.com/programmer765", "https://www.linkedin.com/in/aviprit-shah-5bb23a190/"],
+        }) }} />
+        <Hero />
+        <About />
+        <TechStack />
+        <CodingSkills />
+        <Projects />
+        <Experience />
+        <Contact />
+      </main>
+    </>
   );
 }
