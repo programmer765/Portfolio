@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useState } from 'react'
-import 
+import
 {
   LuExternalLink as ExternalLink,
   LuGithub as Github
@@ -17,7 +17,6 @@ interface Project {
   githubUrl: string;
   liveUrl: string;
   imageUrl: string;
-  left: string;
 }
 
 const Projects = () => {
@@ -27,32 +26,29 @@ const Projects = () => {
     {
       id: 1,
       title: "Entertainment App",
-      description: "A react and api based app for browsing latest movies and TV shows",
+      description: "Browse recent films and TV shows using data from The Movie Database.",
       technologies: ["React", "The Movie DB API", "Tailwind CSS"],
       githubUrl: "https://github.com/programmer765/movie-details-provider-app",
       liveUrl: "https://wondrous-cajeta-3377ab.netlify.app/",
       imageUrl: "/Entertainment_app.png",
-      left: "left-20"
     },
     {
       id: 2,
-      title: "LunaticyType",
-      description: "A full stack app for knowing your typing speed and accuracy and also compete with others",
+      title: "LunaticType",
+      description: "Measure typing speed and accuracy and compete with other players in real time.",
       technologies: ["React", "Turborepo", "Node.js", "TypeScript", "PostgreSQL", "WebSockets", "Supabase realtime", "Framer Motion"],
       githubUrl: "https://github.com/programmer765/lunatictype",
       liveUrl: "https://lunatictype.netlify.app",
       imageUrl: "/LunaticType.png",
-      left: "left-23"
     },
     {
       id: 3,
       title: "Muviduvi",
-      description: "A simple web app to demonstrate companies products.",
+      description: "A product showcase built with React and CSS Modules.",
       technologies: ["React", "CSS Modules"],
       githubUrl: "https://github.com/programmer765/muviduvi",
-      liveUrl: "http://muviduvi.web.app/",
+      liveUrl: "https://muviduvi.web.app/",
       imageUrl: "/Muviduvi.png",
-      left: "left-26"
     }
   ]
 
@@ -65,31 +61,32 @@ const Projects = () => {
 
         <div className="flex justify-center gap-4 flex-wrap">
           {projects.map((project, index) => (
-            <div 
-              className='text-center transition-colors duration-200 border border-gray-300 px-4 py-6 rounded-lg bg-gray-200 max-w-[30rem] hover:shadow-lg' 
+            <div
+              className='text-center transition-colors duration-200 border border-gray-300 px-4 py-6 rounded-lg bg-gray-200 w-full max-w-[30rem] hover:shadow-lg'
               onMouseEnter={() => setHoveredProject(project.id)}
               onMouseLeave={() => setHoveredProject(0)}
               key={project.id}>
               <div className='py-1 pb-2'>
-                <TiltedCard 
+                <TiltedCard
                   key={project.id}
                   imageSrc={project.imageUrl}
+                  altText={`${project.title} screenshot`}
                   captionText={project.title}
                   displayOverlayContent={true}
                   overlayContent={
-                    <motion.div 
+                    <motion.div
                       initial={{ opacity: 0, y: 20 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       transition={{ delay: index * 0.2, duration: 0.6 }}
                       viewport={{ once: true }}
-                      className={`relative ${project.left} top-8 px-2 font-medium bg-gray-100 rounded  text-gray-800 shadow-lg`}>
+                      className={`relative top-8 px-2 font-medium bg-gray-100 rounded  text-gray-800 shadow-lg`}>
                       {project.title}
                     </motion.div>
                   }
                 />
               </div>
 
-              <motion.p 
+              <motion.p
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.2, duration: 0.6 }}
@@ -106,7 +103,7 @@ const Projects = () => {
               >
                 {
                   project.technologies.map((tech) => (
-                    <span 
+                    <span
                       key={tech}
                       className="inline-block bg-gray-300 text-gray-800 text-xs font-medium mr-2 px-2.5 py-1 rounded"
                     >
