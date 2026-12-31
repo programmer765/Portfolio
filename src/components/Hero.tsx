@@ -12,9 +12,9 @@ const Hero = () => {
         <Image src="/github_pic.png" width={400} height={400} priority sizes="(min-width: 1280px) 320px, (min-width: 640px) 256px, 192px" alt="Aviprit Shah" className='rounded-[50%]' />
       </div>
 
-      <div className="relative min-w-0 z-10 text-center">
+      <div className="relative w-full max-w-2xl min-w-0 z-10 text-center">
         <div className="space-y-6">
-          <h1 className="text-4xl sm:text-5xl xl:text-7xl font-bold tracking-tight">
+          <h1 className="text-[clamp(1.5rem,8.5vw,2.25rem)] sm:text-5xl xl:text-7xl leading-tight font-bold tracking-tight">
             <span className="sr-only">Aviprit Shah, Software Developer</span>
             <TextType as="span" aria-hidden="true"
               text={["Hello, I'm Aviprit", "a Developer", "a Contributor", "a Learner", "a tech Enthusiast"]} 
@@ -22,7 +22,7 @@ const Hero = () => {
               pauseDuration={1500} 
               showCursor={true} 
               cursorCharacter="_" 
-              className='text-black'
+              className="text-black align-top"
               textColors={["black", "black", "black", "black", "black"]}
             />
           </h1>
