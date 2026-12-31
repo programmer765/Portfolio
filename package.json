@@ -6,7 +6,8 @@
     "dev": "next dev --turbopack",
     "build": "next build --turbopack",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "tsc src/app/api/contact/route.ts --outDir .next/contact-tests --module commonjs --target es2022 --esModuleInterop --skipLibCheck && node --test tests/contact.test.mjs"
   },
   "dependencies": {
     "@react-email/render": "^1.3.2",
