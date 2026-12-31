@@ -1,7 +1,7 @@
 'use client';
 
 import { ElementType, useEffect, useRef, useState, createElement, useMemo, useCallback } from 'react';
-import { gsap } from 'gsap';
+import { useReducedMotion } from 'motion/react';
 
 interface TextTypeProps {
   className?: string;
@@ -50,7 +50,7 @@ const TextType = ({
   const [isDeleting, setIsDeleting] = useState(false);
   const [currentTextIndex, setCurrentTextIndex] = useState(0);
   const [isVisible, setIsVisible] = useState(!startOnVisible);
-  const cursorRef = useRef<HTMLSpanElement>(null);
+  const reduced = useReducedMotion();
   const containerRef = useRef<HTMLElement>(null);
 
   const textArray = useMemo(() => (Array.isArray(text) ? text : [text]), [text]);
@@ -85,19 +85,10 @@ const TextType = ({
   }, [startOnVisible]);
 
   useEffect(() => {
-    if (showCursor && cursorRef.current) {
-      gsap.set(cursorRef.current, { opacity: 1 });
-      gsap.to(cursorRef.current, {
-        opacity: 0,
-        duration: cursorBlinkDuration,
-        repeat: -1,
-        yoyo: true,
-        ease: 'power2.inOut'
-      });
+    if (reduced) {
+      setDisplayedText(textArray[0]);
+      return;
     }
-  }, [showCursor, cursorBlinkDuration]);
-
-  useEffect(() => {
     if (!isVisible) return;
 
     let timeout: NodeJS.Timeout;
@@ -119,7 +110,6 @@ const TextType = ({
 
           setCurrentTextIndex(prev => (prev + 1) % textArray.length);
           setCurrentCharIndex(0);
-          timeout = setTimeout(() => {}, pauseDuration);
         } else {
           timeout = setTimeout(() => {
             setDisplayedText(prev => prev.slice(0, -1));
@@ -150,6 +140,8 @@ const TextType = ({
 
     return () => clearTimeout(timeout);
   }, [
+    reduced,
+    getRandomSpeed,
     currentCharIndex,
     displayedText,
     isDeleting,
@@ -181,7 +173,7 @@ const TextType = ({
     </span>,
     showCursor && (
       <span
-        ref={cursorRef}
+        style={{ animation: `blink ${cursorBlinkDuration}s ease-in-out infinite alternate` }}
         className={`ml-1 inline-block opacity-100 ${shouldHideCursor ? 'hidden' : ''} ${cursorClassName}`}
       >
         {cursorCharacter}

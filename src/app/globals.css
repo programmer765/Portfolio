@@ -27,3 +27,5 @@
     transition: none !important;
   }
 }
+
+@keyframes blink { to { opacity: 0; } }
