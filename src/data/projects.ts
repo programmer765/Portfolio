@@ -3,7 +3,7 @@ interface Project {
   title: string;
   description: string;
   technologies: string[];
-  githubUrl: string;
+  githubUrl?: string;
   liveUrl: string;
   imageUrl: string;
 }
@@ -32,7 +32,6 @@ export const projects : Project[] = [
     title: "Muviduvi",
     description: "A product showcase built with React and CSS Modules.",
     technologies: ["React", "CSS Modules"],
-    githubUrl: "https://github.com/programmer765/muviduvi",
     liveUrl: "https://muviduvi.web.app/",
     imageUrl: "/Muviduvi.png",
   }

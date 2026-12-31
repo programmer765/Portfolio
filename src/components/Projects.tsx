@@ -79,10 +79,12 @@ const Projects = () => {
                 viewport={{ once: true }}
                 className='pt-6 flex justify-center gap-6'
               >
-                <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="text-gray-600 border border-gray-800 rounded-lg px-2 py-0.5 hover:bg-gray-800 hover:text-white transition-colors duration-200">
-                  <Github className='inline relative top-[-2px] w-5 h-4' />
-                  GitHub
-                </a>
+                {project.githubUrl && (
+                  <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="text-gray-600 border border-gray-800 rounded-lg px-2 py-0.5 hover:bg-gray-800 hover:text-white transition-colors duration-200">
+                    <Github className='inline relative top-[-2px] w-5 h-4' />
+                    GitHub
+                  </a>
+                )}
                 <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="text-gray-600 border border-gray-800 rounded-lg px-1.5 py-0.5 hover:bg-gray-800 hover:text-white transition-colors duration-200">
                   <ExternalLink className='inline relative top-[-2px] w-5 h-4' />
                   Live Demo
