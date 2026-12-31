@@ -87,17 +87,17 @@ const CodingSkills = () => {
           Coding Achievements
         </h2>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 px-36 lg:px-70">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 px-4 max-w-5xl mx-auto">
           {codingPlatforms.map((platform) => {
             const IconComponent = platform.icon;
             return (
               <div
                 key={platform.name}
-                className="p-6 bg-gray-100 rounded-lg border border-gray-200 hover:shadow-lg hover:cursor-default transition-shadow duration-200"
+                className="p-4 sm:p-6 bg-gray-100 rounded-lg border border-gray-200 hover:shadow-lg hover:cursor-default transition-shadow duration-200"
               >
-                <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center justify-between flex-wrap mb-4">
                   <div className="flex items-center gap-3">
-                    <IconComponent className={`w-6 h-6 text-[${platform.color}]`} />
+                    <IconComponent className="w-6 h-6" style={{ color: platform.color }} />
                     <h3 className="text-lg font-semibold text-gray-600">
                       {platform.name}
                     </h3>

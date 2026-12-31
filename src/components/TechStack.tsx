@@ -82,14 +82,14 @@ const TechStack = () => {
           Tech Stack
         </h2>
         
-        <div className="space-y-12 px-36">
+        <div className="space-y-12 px-4 max-w-6xl mx-auto">
           {categories.map((category) => (
             <div key={category}>
               <h3 className="text-xl font-semibold text-accent mb-6 text-center">
                 {category}
               </h3>
               
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-6">
                 {techStack
                   .filter((tech) => tech.category === category)
                   .map((tech) => {
@@ -97,7 +97,7 @@ const TechStack = () => {
                     return (
                       <div
                         key={tech.name}
-                        className="flex flex-col items-center text-gray-500 p-6 bg-white rounded-lg border border-gray-200 
+                        className="flex flex-col items-center text-gray-500 p-3 sm:p-6 bg-white rounded-lg border border-gray-200 
                         hover:shadow-lg hover:cursor-default hover:text-black transition-shadow duration-200"
                       >
                         <IconComponent className="mb-3" />

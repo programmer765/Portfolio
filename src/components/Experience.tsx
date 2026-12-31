@@ -44,9 +44,9 @@ const Experience = () => {
           Work Experience
         </h2>
         
-        <div className="relative px-22">
+        <div className="relative max-w-6xl mx-auto px-4 md:px-22">
           {/* Timeline line */}
-          <div className="absolute left-30 top-0 bottom-0 w-px border border-gray-700 md:block" />
+          <div className="hidden absolute left-30 top-0 bottom-0 w-px border border-gray-700 md:block" />
           
           <div className="space-y-8">
             {experiences.map((experience, index) => (
@@ -58,7 +58,7 @@ const Experience = () => {
                   initial={{ opacity: 0, y: 50 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ delay: index * 0.2, duration: 0.6 }}
-                  className='md:ml-20 pl-12 md:pl-16 border border-gray-300 rounded-lg p-6 bg-gray-50 hover:shadow-lg transition-shadow duration-200'>
+                  className='md:ml-20 md:pl-16 border border-gray-300 rounded-lg p-6 bg-gray-50 hover:shadow-lg transition-shadow duration-200'>
                   <h3 className="text-xl font-semibold ">
                     {experience.position} @ {experience.company}
                   </h3>

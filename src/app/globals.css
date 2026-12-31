@@ -5,3 +5,25 @@
   padding: 0;
 }
 
+
+@theme {
+  --color-accent: #334155;
+  --color-text-secondary: #364153;
+  --duration-fast: 150ms;
+}
+
+.container-narrow {
+  max-width: 72rem;
+  margin-inline: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

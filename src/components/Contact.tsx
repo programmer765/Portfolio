@@ -55,13 +55,13 @@ const Contact = () => {
           Get In Touch
         </h2>
         
-        <div className="flex flex-col gap-4 md:flex-row md:gap-12 justify-center px-32">
+        <div className="flex flex-col gap-4 lg:flex-row lg:gap-12 justify-center px-4 sm:px-8">
           {/* Contact Info */}
           <motion.div
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1, duration: 0.6 }}
-            className="flex justify-center space-y-8 items-center">
+            className="flex flex-1 min-w-0 justify-center space-y-8 items-center">
             <div>
               <div>
                 <h3 className="text-xl font-semibold mb-4">
@@ -133,11 +133,11 @@ const Contact = () => {
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.6 }}
-            className='border border-gray-300 rounded-lg p-6 bg-white mt-12 min-w-xl mx-auto'
+            className='border border-gray-300 rounded-lg p-4 sm:p-6 bg-white mt-4 min-w-0 w-full lg:max-w-xl mx-auto'
           >
             <form onSubmit={handleSubmit} onChange={() => setStatus('Send Message')}>
               <fieldset disabled={sending} className="space-y-4 min-w-0">
-              <div className='flex '>
+              <div className='grid sm:grid-cols-2 gap-4'>
                 <div className='flex-1 pr-0.5'>
                   <label htmlFor="name" className="block text-sm font-medium">
                     Name
